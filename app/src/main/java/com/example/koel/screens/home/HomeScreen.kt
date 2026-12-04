@@ -1,4 +1,4 @@
-package com.example.koel.screens
+package com.example.koel.screens.home
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*

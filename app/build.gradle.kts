@@ -41,6 +41,11 @@ android {
 }
 
 dependencies {
+
+    implementation(libs.compose.material.icons.extended)
+
+    implementation(libs.androidx.compose.runtime.livedata)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

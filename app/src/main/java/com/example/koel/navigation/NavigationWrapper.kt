@@ -5,8 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.koel.screens.HomeScreen
-import com.example.koel.screens.LoginScreen
+import com.example.koel.screens.home.HomeScreen
+import com.example.koel.screens.login.LoginScreen
 
 @Composable
 fun NavigationWrapper() {

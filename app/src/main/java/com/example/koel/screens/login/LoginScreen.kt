@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -34,14 +36,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
-import com.example.koel.R
 import kotlin.system.exitProcess
 
 
@@ -107,22 +101,19 @@ fun LoginScreen(loginViewModel: LoginViewModel, goToLogin: (String) -> Unit) {
 
 
 
-
-
 @Composable
-fun Body(goToLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
+fun Body(goToHome: (String) -> Unit, loginViewModel: LoginViewModel) {
     val userName by loginViewModel.userName.observeAsState("")
     val password by loginViewModel.password.observeAsState("")
-    //  var userName by rememberSaveable { mutableStateOf("") }
     Column(modifier = Modifier
         .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        UserName(userName) { loginViewModel.onLoginChange(userName=it, password = password) }
-        Password(password) { loginViewModel.onLoginChange(userName = userName, password = it) }
+        UserName(userName) { loginViewModel.onLoginChange(userName = it, password = password) }
+        Password(password) {loginViewModel.onLoginChange(userName = userName, password = it)}
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             RegisterButton()
-            LoginButton(userName, goToLogin)
+            LoginButton(userName, goToHome)
         }
         HorizontalDivider(modifier = Modifier
             .padding(18.dp),
@@ -132,8 +123,9 @@ fun Body(goToLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
     }
 }
 
+
 @Composable
 fun Footer(modifier: Modifier) {
     Text(modifier = modifier.padding(bottom = 16.dp),
-        text =  "MyBookShelf Sara v1")
+        text =  "KOEL  Sara v1")
 }

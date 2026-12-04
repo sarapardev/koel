@@ -14,6 +14,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,12 +51,12 @@ fun UserName(userName:String, updateUserName: (String) -> Unit) {
 }
 
 @Composable
-fun Password(password: String, updatePassword: (String) -> Unit) {
-    var password by rememberSaveable { mutableStateOf("") }
+fun Password(password: String, onPasswordChange: (String) -> Unit) {
+
     var passVisibility by rememberSaveable { mutableStateOf(false) }
     TextField(
         value = password,
-        onValueChange = { updatePassword(it)},
+        onValueChange = { onPasswordChange(it)},
         placeholder = {
             Text(
                 text = "Password",
@@ -68,8 +69,8 @@ fun Password(password: String, updatePassword: (String) -> Unit) {
             else R.drawable.ojo_oculto
             Icon(
                 painter = painterResource(eyeIcon),
-                contentDescription = if (passVisibility) "Contraseña visible"
-                else "Contraseña oculta ",
+                contentDescription = if (passVisibility) "Password visible"
+                else "Password not visible",
                 modifier = Modifier.clickable {
                     passVisibility = !passVisibility
                 }
@@ -82,6 +83,7 @@ fun Password(password: String, updatePassword: (String) -> Unit) {
             .padding(horizontal = 24.dp, vertical = 12.dp),
     )
 }
+
 
 
 
